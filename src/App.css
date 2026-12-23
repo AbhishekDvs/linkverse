@@ -1586,3 +1586,11 @@ kbd {
     bottom: 124px;
   }
 }
+
+.isekai {
+  --planet-color: #ffca91;
+  --surface:
+    radial-gradient(ellipse at 30% 24%, #fff5bf, transparent 27%),
+    repeating-linear-gradient(158deg, transparent 0 9px, #ffddb052 12px, transparent 17px),
+    linear-gradient(155deg, #ffe29d 12%, #eb9179 38%, #975085 55%, #423676 72%, #121938);
+}

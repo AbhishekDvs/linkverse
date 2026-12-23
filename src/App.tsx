@@ -9,6 +9,19 @@ const destinations = [
   { name: 'BlunderBot', type: 'A WORTHY OPPONENT', category: 'AI chess', url: 'https://blunderbot.pages.dev/', description: 'Make your move. An AI chess opponent with a sharp mind and an even sharper sense of humor.', x: 18, y: 73, mobileX: 24, mobileY: 74, size: 82, color: '#ed959e', style: 'red', number: '04' },
   { name: 'Terminal Sandbox', type: 'THE EXPERIMENTAL OUTPOST', category: 'Linux playground', url: 'https://terminalsandbox.pages.dev/', description: 'A Debian Linux terminal, right in your browser. A small outpost for big experiments.', x: 83, y: 73, mobileX: 75, mobileY: 74, size: 76, color: '#95caa4', style: 'green', number: '05' },
   { name: 'Mosslight Isle', type: 'THE WANDERING WORLD', category: 'Relaxing exploration', url: 'https://mosslight-isle.pages.dev/', description: 'A quiet island escape where the journey is the point. Wander at your own pace, take in the scenery, and enjoy an open world without a checklist.', x: 52, y: 69, mobileX: 24, mobileY: 59, size: 122, color: '#a9dfa5', style: 'moss', number: '06' },
+  {
+    name: 'Infinite Isekai', type: 'THE WORLD OF INFINITE LIVES', category: 'Fantasy RPG',
+    url: 'https://infinites.pages.dev/',
+    description: <>
+      <strong>Infinite Isekai — One World. Infinite Lives.</strong><br /><br />
+      What if another world wasn't just somewhere you visited, but somewhere you lived?<br /><br />
+      Infinite Isekai is an illustrated fantasy life-and-adventure RPG where your story begins in childhood and unfolds into a world of magic, ancient civilizations, sprawling wilderness and uncharted seas.<br /><br />
+      Become a warrior, master magic, pursue a peaceful occupation, sail across oceans or take to the skies on dragonback. Discover forgotten kingdoms, forge relationships and explore a living world that evolves around you.<br /><br />
+      Death is not the end. Return to an earlier chapter of your life, make different choices and discover who you could have become.<br /><br />
+      A world to inhabit, not merely conquer.
+    </>,
+    x: 36, y: 51, mobileX: 50, mobileY: 34, size: 92, color: '#ffca91', style: 'isekai', number: '07',
+  },
 ]
 const socials = [
   { name: 'GitHub', icon: Github, url: 'https://github.com/AbhishekDvs' },
@@ -135,7 +148,7 @@ export default function App() {
       </section>
       <div ref={ship} className={`spaceship ${flying ? 'flying' : ''}`} style={{ left: '50%', top: '57%' }} aria-hidden="true"><div className="ship-body"><svg className="ship-svg" width="52" height="64" viewBox="0 0 52 64"><defs><linearGradient id="hull" x1="0" y1="0" x2="1" y2="0"><stop stopColor="#4c6579"/><stop offset=".45" stopColor="#d4dfe4"/><stop offset=".6" stopColor="#91a9ba"/><stop offset="1" stopColor="#374f64"/></linearGradient><linearGradient id="glass" x2="0" y2="1"><stop stopColor="#c9ffff"/><stop offset=".4" stopColor="#50cee4"/><stop offset="1" stopColor="#154665"/></linearGradient></defs><path d="M21 23 4 40 3 49 18 43 23 37M31 23 48 40 49 49 34 43 29 37" fill="#728c9e" stroke="#c1d3de" strokeWidth=".6"/><path d="m20 29-11 12v4l11-6m12-10 11 12v4l-11-6" fill="#273b51"/><path d="M11 34h7v19h-7zm23 0h7v19h-7z" fill="url(#hull)" stroke="#a5bfcc" strokeWidth=".5"/><path d="M12 49h5v5h-5zm23 0h5v5h-5z" fill="#6adcf0"/><path d="M26 4 32 19 32 37 30 49H22L20 37V19Z" fill="url(#hull)" stroke="#d2e3ea" strokeWidth=".7"/><path d="m26 13 3 9v9h-6v-9Z" fill="url(#glass)" stroke="#152d46"/><path d="M23 35h6v8h-6z" fill="#304b61"/><path d="M26 5v7M8 43l9-7m27 7-9-7M23 46h6" stroke="#effaff" strokeWidth=".6"/><path d="M4 43h3v3H4z" fill="#f38981"/><path d="M45 43h3v3h-3z" fill="#89efbc"/></svg><span className="engine engine-left" /><span className="engine engine-right" /></div><span className="ship-label">YOU ARE HERE</span></div>
       <div className="left-coordinate" aria-hidden="true">X 07.284 / Y 19.063 <span>∞</span> KEEP EXPLORING</div>
-      {destination && <aside className="destination-panel" aria-label={`${destination.name} destination`} style={{ '--planet-color': destination.color } as React.CSSProperties}>
+      {destination && <aside key={destination.number} className="destination-panel" aria-label={`${destination.name} destination`} style={{ '--planet-color': destination.color } as React.CSSProperties}>
         <div className="panel-top"><span><span className="status-dot" /> {arrived ? 'ORBIT ESTABLISHED' : flying ? 'AUTOPILOT ENGAGED' : 'DESTINATION SELECTED'}</span><button className="icon-button" aria-label="Close destination" onClick={() => { setSelected(null); target.current = null }}><X size={17}/></button></div>
         <div className={`panel-world ${destination.style}`} aria-hidden="true"><span className="planet-sphere"><span className="planet-texture" /></span></div><div className="eyebrow">WORLD {destination.number} / {destination.type}</div><h2>{destination.name}</h2><p>{destination.description}</p>
         <a className="launch-link" href={destination.url} target="_blank" rel="noopener noreferrer">{arrived ? 'Explore this world' : 'Open destination'}<ArrowUpRight size={18}/></a>
