@@ -236,7 +236,31 @@ export default function App() {
             </button>
           )}
         </div> : <><div className="pilot-info"><span className="pilot-icon"><Rocket size={19}/></span><div><span>YOUR SHIP, YOUR JOURNEY</span><strong>{flying ? 'Cruising through the cosmos' : 'A good place to get a little lost.'}</strong></div></div><div className="flight-controls"><span className="key-group"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>{threeD?'to fly · Z down · C up · Esc reset':'to fly · Esc reset'}</span><span className="control-divider"/><Crosshair size={15}/><span>drag to orbit · scroll to zoom</span></div></>}<button className={`atlas-toggle ${listOpen ? 'active' : ''}`} onClick={() => { setListOpen(!listOpen); setSelected(null); setAbout(false) }} aria-expanded={listOpen}><List size={17}/><span>Star atlas</span><span className="atlas-count">{worldCount}</span></button></footer>
-      <div className="mobile-controls" aria-label="Ship direction controls">{[{ k: 'arrowleft', icon: ArrowLeft, label: 'Fly left' }, { k: 'arrowup', icon: ArrowUp, label: 'Fly up' }, { k: 'arrowdown', icon: ArrowDown, label: 'Fly down' }, { k: 'arrowright', icon: ArrowRight, label: 'Fly right' }, { k: 'z', icon: ArrowDown, label: 'Descend' }, { k: 'c', icon: ArrowUp, label: 'Ascend' }].filter(c => threeD || !['z','c'].includes(c.k)).map(c => <button key={c.k} aria-label={c.label} onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); setSelected(null); target.current = null; keys.current.add(c.k) }} onPointerUp={() => keys.current.delete(c.k)} onPointerCancel={() => keys.current.delete(c.k)}><c.icon size={16}/>{c.k==='z'?'Down':c.k==='c'?'Up':''}</button>)}</div>
+      <div className="mobile-controls" role="group" aria-label="Ship direction controls">
+        {[
+          { k: 'arrowleft', icon: ArrowLeft, label: threeD ? 'Turn left' : 'Fly left' },
+          { k: 'arrowup', icon: ArrowUp, label: threeD ? 'Forward' : 'Fly up' },
+          { k: 'arrowdown', icon: ArrowDown, label: threeD ? 'Reverse' : 'Fly down' },
+          { k: 'arrowright', icon: ArrowRight, label: threeD ? 'Turn right' : 'Fly right' },
+          ...(threeD ? [
+            { k: 'c', icon: ArrowUp, label: 'Ascend' },
+            { k: 'z', icon: ArrowDown, label: 'Descend' },
+          ] : []),
+        ].map(({k,icon:Icon,label}) => (
+          <button key={k} className={'pad-' + k} aria-label={label}
+            onPointerDown={e => {
+              e.currentTarget.setPointerCapture(e.pointerId)
+              target.current = null
+              keys.current.add(k)
+            }}
+            onLostPointerCapture={() => keys.current.delete(k)}
+            onPointerUp={() => keys.current.delete(k)}
+            onPointerCancel={() => keys.current.delete(k)}
+            onContextMenu={e => e.preventDefault()}>
+            <Icon size={20}/>{k==='z'?'Down':k==='c'?'Up':null}
+          </button>
+        ))}
+      </div>
       <div className="bottom-line"><span>BUILT BY ABHISHEK DVS</span><span><Compass size={11}/> MADE OF CODE & CURIOSITY</span><span>TAKE YOUR TIME. THERE'S SPACE.</span></div>
       <div className="sr-only" role="status" aria-live="polite">{destination ? `${arrived ? 'Arrived at' : 'Traveling to'} ${destination.name}` : ''}</div>
     </main>
