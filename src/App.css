@@ -1587,10 +1587,114 @@ kbd {
   }
 }
 
+.mandapa {
+  --planet-color: #9feaff;
+  --surface:
+    radial-gradient(ellipse at 28% 22%, #fff7cf, transparent 29%),
+    repeating-linear-gradient(24deg, transparent 0 8px, #ffdea980 10px, transparent 14px),
+    linear-gradient(145deg, #bdfaff, #389bc2 43%, #285082 65%, #111833);
+}
+
 .isekai {
   --planet-color: #ffca91;
   --surface:
     radial-gradient(ellipse at 30% 24%, #fff5bf, transparent 27%),
     repeating-linear-gradient(158deg, transparent 0 9px, #ffddb052 12px, transparent 17px),
     linear-gradient(155deg, #ffe29d 12%, #eb9179 38%, #975085 55%, #423676 72%, #121938);
+}
+.planet-map.spatial { z-index: 1; isolation:isolate }
+.spatial canvas { position:absolute; inset:0; pointer-events:auto; cursor:grab; touch-action:none }
+.spatial canvas:active { cursor:grabbing }
+.spatial .planet-destination > :not(.planet-label) { display:none }
+.spatial .planet-label { top:calc(100% + 6px); text-shadow:0 1px 5px #000,0 1px 12px #000; }
+.spatial .crowded:not(:hover,:focus-visible,.selected) .planet-label { visibility:hidden }
+.spatial .planet-destination:is(:hover,:focus-visible) { z-index:600!important }
+.spatial .planet-destination:is(:hover,:focus-visible) .planet-label { background:#07121cee; padding:6px; border-radius:8px }
+.universe:has(.spatial) .intro { top:12%;left:4%; }
+.universe:has(.spatial) .intro h1 {font-size:clamp(24px,2.7vw,46px)}
+.universe:has(.spatial) .distant-planet {display:none}
+@media(max-width:760px){
+ .spatial .planet-number,.spatial .planet-name svg { display:none }
+ .spatial .planet-name {font-size:10px}
+ .universe:has(.spatial) .intro {left:0;width:100%;text-align:center}
+}
+
+.universe { height:100dvh; min-height:0 }
+.destination-panel { overscroll-behavior:contain; max-height:calc(100dvh - 210px) }
+.universe:has(.planet-destination.selected) :is(.intro,.sector-label,.ship-label) {visibility:hidden}
+.universe:has(.planet-destination.selected) .spaceship {z-index:9}
+.spatial:has(.selected) .planet-destination:not(.selected) .planet-label {opacity:0}
+.spatial:has(.selected) .planet-destination:hover .planet-label {opacity:1}
+@media(max-width:650px), (max-height:760px) {
+  .destination-panel:not(.destinations-panel):not(.about-panel) .panel-top { margin-bottom:10px }
+  .destination-panel .panel-world {display:none}
+  .destination-panel h2 {margin:5px 0;font-size:24px}
+  .destination-panel p {margin:6px 0 12px;line-height:1.45}
+  .destination-panel .external-note {display:none}
+  .destination-panel .world-navigation {margin-top:10px;padding-top:10px}
+  .destination-panel {padding:14px 18px}
+}
+@media(max-width:650px){
+  .universe .destination-panel:not(.destinations-panel):not(.about-panel) {max-height:calc(58dvh - 96px);bottom:92px}
+  .universe:has(.destination-panel) .mobile-controls {bottom:auto;top:10%;left:5%}
+  .universe .flight-deck {bottom:18px}
+  .bottom-line,.spatial .planet-number {display:none}
+  .universe .mobile-controls {bottom:92px}
+  .universe .intro p {display:none}
+}
+@media(max-height:560px){
+  .universe .intro,.bottom-line,.pilot-info {display:none}
+  .universe .flight-deck {bottom:6px;min-height:0;padding:5px 12px}
+  .universe .destination-panel {bottom:60px;max-height:calc(100dvh - 130px)}
+}
+.spatial + .spaceship .ship-body { visibility:hidden }
+.spatial + .spaceship,.universe:has(.piloting) .intro,.universe:has(.destination-panel) .intro {display:none}
+.spatial.piloting .planet-label {opacity:.65}
+.mobile-controls button:nth-last-child(2) { margin-left:10px }
+.mobile-controls button:nth-last-child(-n+2) {color:#ffdc9d}
+.header .header-center {display:none}
+.flight-mode {display:flex;position:absolute;left:50%;transform:translateX(-50%);border:1px solid #a7e0df42;background:#09131cdb;padding:3px;border-radius:24px}
+.flight-mode button {font:600 12px 'Space Grotesk',sans-serif;min-width:42px;padding:7px;color:#b9cdd7;border-radius:18px}
+.flight-mode button[aria-pressed=true] {background:#ade1d3;color:#102024}
+.universe:not(:has(.spatial)) .flight-mode {display:none}
+.mobile-controls button[aria-label="Descend"],.mobile-controls button[aria-label="Ascend"] {width:auto;padding:0 7px;font-size:10px;display:flex;gap:2px;color:#ffe0a4}
+.mobile-controls button:nth-child(3),.mobile-controls button:nth-child(4){margin-left:0;color:inherit}
+@media(max-width:460px){
+ .brand>span {display:none}
+ .flight-mode {left:37%}
+ .flight-mode button {min-width:35px}
+}
+.approach {flex:1;display:flex;align-items:center;justify-content:space-between;gap:6px;line-height:1.3}
+.approach strong {font-size:13px}
+.approach p {margin:3px 0 0;color:#d1dfe5;font-size:12px}
+.approach button {flex-shrink:0}
+@media(max-width:650px){
+ .approach strong,.approach p {font-size:11px}
+ .approach + .atlas-toggle span {display:none}
+ .universe:has(.approach) .mobile-controls {bottom:112px}
+}
+@media(max-height:560px){
+ .universe:has(.approach) .mobile-controls {bottom:78px}
+}
+.back-explore {
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  padding:8px 11px;min-height:40px;flex-shrink:0;
+  color:#caf9eb;background:#19312f;border:1px solid #a7e0df55;border-radius:20px;
+  font:600 12px 'DM Sans',sans-serif;letter-spacing:normal;white-space:nowrap;
+}
+.back-explore:hover,.back-explore:focus-visible {background:#29504a}
+.universe:has(.destination-panel) .mobile-controls {display:none}
+@media(max-width:650px){
+ .approach:has(.back-explore) {flex-wrap:wrap}
+ .approach:has(.back-explore)>div {flex:1 1 130px}
+ .approach .visit-world {padding:7px 9px}
+ .universe:has(.back-explore:not(.visit-world)) .mobile-controls {display:none}
+ .mobile-controls button {min-width:40px;min-height:42px}
+ .universe .mobile-controls {left:50%;transform:translateX(-50%);gap:4px}
+ .mobile-controls button:nth-last-child(2) {margin-left:0}
+}
+@media(min-width:651px) and (max-width:960px) and (max-height:500px){
+ .universe .mobile-controls {position:absolute;display:flex;gap:5px;bottom:65px;left:4%;z-index:5}
+ .mobile-controls button {touch-action:none;min-width:40px;height:40px;background:#101e2eee;border-radius:8px}
+ .universe:has(.back-explore:not(.visit-world)) .mobile-controls {display:none}
 }
